@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro - Signup</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f5fff7;
+    margin:0;
+}
+
+/* BOX */
+.container{
+    width:350px;
+    margin:80px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+h2{
+    text-align:center;
+    color:#1b8f3a;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:10px;
+    background:#1b8f3a;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#146c2d;
+}
+
+/* LINK */
+a{
+    display:block;
+    text-align:center;
+    margin-top:10px;
+    color:#1b8f3a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Signup 🍽️ Bhojkaro</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="signup()">Create Account</button>
+
+<a href="login.html">Already have account? Login</a>
+
+</div>
+
+<script>
+
+function signup(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username === "" || password === ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // check duplicate
+    let exists = users.find(u => u.username === username);
+
+    if(exists){
+        alert("User already exists!");
+        return;
+    }
+
+    users.push({username, password});
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Account created successfully!");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

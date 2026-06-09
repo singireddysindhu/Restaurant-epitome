@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro Profile</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5fff7;
+}
+
+/* Header */
+.header{
+    background:#1b8f3a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* Container */
+.container{
+    width:90%;
+    max-width:700px;
+    margin:auto;
+    margin-top:30px;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+h2{
+    color:#1b8f3a;
+}
+
+/* Inputs */
+input, textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin-top:10px;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+/* Buttons */
+button{
+    background:#1b8f3a;
+    color:white;
+    border:none;
+    padding:12px;
+    width:100%;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#146c2d;
+}
+
+/* Admin button */
+.admin-btn{
+    background:#333;
+}
+
+.admin-btn:hover{
+    background:#000;
+}
+
+/* Home button */
+.home-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#1b8f3a;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Bhojkaro Profile 👤</h1>
+</div>
+
+<div class="container">
+
+    <!-- Customer Profile -->
+    <div class="card">
+
+        <h2>Customer Details</h2>
+
+        <input type="text"
+        id="customerName"
+        placeholder="Enter Name">
+
+        <input type="text"
+        id="customerPhone"
+        placeholder="Enter Phone Number">
+
+        <textarea
+        rows="4"
+        id="customerAddress"
+        placeholder="Enter Delivery Address"></textarea>
+
+        <button onclick="saveProfile()">
+            Save Profile
+        </button>
+
+    </div>
+
+    <!-- Administrator -->
+    <div class="card">
+
+        <h2>Administrator</h2>
+
+        <button class="admin-btn"
+        onclick="goToAdmin()">
+            Admin Login
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Home -->
+<a href="home.html" class="home-btn">🏠</a>
+
+<script>
+
+/* Load Saved Data */
+window.onload = function(){
+
+    document.getElementById("customerName").value =
+    localStorage.getItem("customerName") || "";
+
+    document.getElementById("customerPhone").value =
+    localStorage.getItem("customerPhone") || "";
+
+    document.getElementById("customerAddress").value =
+    localStorage.getItem("customerAddress") || "";
+
+}
+
+/* Save Profile */
+function saveProfile(){
+
+    localStorage.setItem(
+        "customerName",
+        document.getElementById("customerName").value
+    );
+
+    localStorage.setItem(
+        "customerPhone",
+        document.getElementById("customerPhone").value
+    );
+
+    localStorage.setItem(
+        "customerAddress",
+        document.getElementById("customerAddress").value
+    );
+
+    alert("Profile saved successfully ✅");
+}
+
+/* Go To Admin */
+function goToAdmin(){
+
+    window.location.href = "admin-login.html";
+
+}
+
+</script>
+
+</body>
+</html>

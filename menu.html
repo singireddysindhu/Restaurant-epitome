@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro Menu</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5fff7;
+}
+
+.navbar{
+    background:#1b8f3a;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart{
+    cursor:pointer;
+    font-size:24px;
+    position:relative;
+}
+
+#cartCount{
+    background:red;
+    color:white;
+    border-radius:50%;
+    padding:2px 7px;
+    font-size:12px;
+    position:absolute;
+    top:-8px;
+    right:-10px;
+}
+
+.search-section{
+    padding:20px;
+}
+
+.search-section input,
+.search-section select{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin:10px;
+}
+
+.price{
+    color:#1b8f3a;
+    font-weight:bold;
+    margin:10px;
+}
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    max-height:90vh;
+    overflow:auto;
+    padding:20px;
+    border-radius:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#1b8f3a;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.home-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#1b8f3a;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    color:white;
+    text-decoration:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+}
+
+.compare-card{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.compare-card:hover{
+    transform:scale(1.02);
+    border:2px solid #1b8f3a;
+}
+
+.compare-card.selected{
+    background:#f2fff4;
+    border:2px solid #1b8f3a;
+}
+
+.compare-card h4{
+    margin:0;
+    color:#1b8f3a;
+}
+
+.price-box{
+    background:#1b8f3a;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.best-badge{
+    background:#1b8f3a;
+    color:white;
+    padding:4px 8px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.close-btn{
+    background:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>BHOJKARO 🍽️</h2>
+
+<div class="cart" onclick="goToCart()">
+🛒
+<span id="cartCount">0</span>
+</div>
+
+</div>
+
+<div class="search-section">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search food..."
+onkeyup="renderMenu()">
+
+<select
+id="filterType"
+onchange="renderMenu()">
+
+<option value="all">All Items</option>
+<option value="veg">Veg</option>
+<option value="nonveg">Non-Veg</option>
+
+</select>
+
+</div>
+
+<div class="menu" id="menuContainer">
+
+</div>
+
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2 id="foodName"></h2>
+
+<p id="foodPrice"></p>
+
+<h3 style="color:#1b8f3a;">
+🏪 Select Restaurant
+</h3>
+
+<div class="compare-card"
+id="card1"
+onclick="selectRestaurant(this,
+'Bhojkaro Express',
+180,
+'2.3 km',
+'25 mins')">
+
+<div>
+
+<h4>🏪 Bhojkaro Express</h4>
+
+⭐ 4.5 • 📍 2.3 km • ⏱ 25 mins
+
+<br><br>
+
+<span class="best-badge">
+BEST PRICE
+</span>
+
+</div>
+
+<div class="price-box">
+₹180
+</div>
+
+</div>
+
+<div class="compare-card"
+id="card2"
+onclick="selectRestaurant(this,
+'Spice Hub',
+190,
+'3.8 km',
+'30 mins')">
+
+<div>
+
+<h4>🏪 Spice Hub</h4>
+
+⭐ 4.3 • 📍 3.8 km • ⏱ 30 mins
+
+</div>
+
+<div class="price-box">
+₹190
+</div>
+
+</div>
+
+<div class="compare-card"
+id="card3"
+onclick="selectRestaurant(this,
+'Veg Delight',
+175,
+'1.5 km',
+'20 mins')">
+
+<div>
+
+<h4>🏪 Veg Delight</h4>
+
+⭐ 4.7 • 📍 1.5 km • ⏱ 20 mins
+
+</div>
+
+<div class="price-box">
+₹175
+</div>
+
+</div>
+
+<br>
+
+<p
+id="selectedRestaurant"
+style="color:green;font-weight:bold;">
+
+No Restaurant Selected
+
+</p>
+
+<button onclick="addToCart()">
+Add To Cart 🛒
+</button>
+
+<button
+class="close-btn"
+onclick="closePopup()">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<a href="home.html"
+class="home-btn">
+
+🏠
+
+</a>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let currentItem = "";
+let currentPrice = "";
+
+let selectedRestaurantName = "";
+let selectedDistance = "";
+let selectedTime = "";
+
+/* CART COUNT */
+function updateCart(){
+
+document.getElementById("cartCount").innerHTML =
+cart.length;
+
+}
+
+/* OPEN POPUP */
+function openPopup(name,price){
+
+currentItem = name;
+currentPrice = price;
+
+document.getElementById("foodName").innerHTML =
+name;
+
+document.getElementById("foodPrice").innerHTML =
+"Price : ₹" + price;
+
+document.getElementById("popup").style.display =
+"flex";
+
+}
+
+/* CLOSE POPUP */
+function closePopup(){
+
+document.getElementById("popup").style.display =
+"none";
+
+}
+
+/* RESTAURANT SELECTION */
+function selectRestaurant(card,name,price,distance,time){
+
+document.querySelectorAll(".compare-card")
+.forEach(c => c.classList.remove("selected"));
+
+card.classList.add("selected");
+
+selectedRestaurantName = name;
+selectedDistance = distance;
+selectedTime = time;
+
+document.getElementById("selectedRestaurant")
+.innerHTML = "✅ Selected : " + name;
+
+localStorage.setItem(
+"selectedRestaurant",
+name
+);
+
+localStorage.setItem(
+"selectedDistance",
+distance
+);
+
+localStorage.setItem(
+"selectedTime",
+time
+);
+
+}
+
+/* ADD TO CART */
+function addToCart(){
+
+if(selectedRestaurantName==""){
+
+alert("Please select a restaurant first!");
+
+return;
+
+}
+
+cart.push({
+
+food:currentItem,
+price:currentPrice,
+restaurant:selectedRestaurantName
+
+});
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+updateCart();
+
+alert("Added to cart!");
+
+closePopup();
+
+}
+
+/* CART PAGE */
+function goToCart(){
+
+window.location.href =
+"cart.html";
+
+}
+
+updateCart();
+
+/* DEFAULT FOOD ITEMS */
+
+let defaultFoods = [
+
+{
+name:"Fried Chicken",
+price:220,
+type:"nonveg",
+img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
+},
+
+
+{
+name:"Paneer Salad",
+price:190,
+type:"veg",
+img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c"
+},
+
+
+{
+name:"Chicken Burger",
+price:160,
+type:"nonveg",
+img:"https://images.unsplash.com/photo-1550547660-d9450f859349"
+},
+
+
+{
+name:"Farmhouse Pizza",
+price:320,
+type:"veg",
+img:"https://images.unsplash.com/photo-1513104890138-7c749659a591"
+},
+
+{
+name:"Idli Vada",
+price:100,
+type:"veg",
+img:"https://images.unsplash.com/photo-1630383249896-424e482df921"
+},
+
+{
+name:"Chicken Biryani",
+price:180,
+type:"nonveg",
+img:"https://images.unsplash.com/photo-1589302168068-964664d93dc0"
+},
+
+{
+name:"Veg Fried Rice",
+price:140,
+type:"veg",
+img:"https://images.unsplash.com/photo-1512058564366-18510be2db19"
+},
+
+
+{
+name:"Pasta",
+price:170,
+type:"veg",
+img:"https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb"
+},
+
+{
+name:"French Fries",
+price:90,
+type:"veg",
+img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877"
+},
+
+{
+name:"Chocolate Cake",
+price:150,
+type:"veg",
+img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587"
+},
+
+{
+name:"Ice Cream",
+price:70,
+type:"veg",
+img:"https://images.unsplash.com/photo-1551024506-0bccd828d307"
+}
+
+];
+
+/* ADMIN ADDED ITEMS */
+let adminFoods =
+JSON.parse(localStorage.getItem("foodDB")) || [];
+
+/* COMBINE BOTH */
+let allFoods = [...defaultFoods, ...adminFoods];
+
+/* DISPLAY MENU */
+function renderMenu(){
+
+let search =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let filter =
+document.getElementById("filterType")
+.value;
+
+let container =
+document.getElementById("menuContainer");
+
+container.innerHTML = "";
+
+allFoods.forEach(food=>{
+
+if(
+(food.name.toLowerCase().includes(search))
+&&
+(filter=="all" || food.type==filter)
+){
+
+container.innerHTML += `
+
+<div class="card"
+onclick="openPopup('${food.name}',${food.price})">
+
+<img src="${food.img}">
+
+<h3>${food.name}</h3>
+
+<div class="price">
+₹${food.price}
+</div>
+
+</div>
+
+`;
+
+}
+
+});
+
+}
+
+/* INITIAL LOAD */
+renderMenu();
+
+
+
+</script>
+
+</body>
+</html>

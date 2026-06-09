@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro - Home</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#fff;
+    color:#16311f;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:#1b8f3a;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar h2{
+    cursor:pointer;
+}
+
+/* LINKS */
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    font-weight:bold;
+}
+
+.nav-links a:hover{
+    color:#c8facc;
+}
+
+/* CART */
+.cart{
+    position:relative;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.cart span{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:red;
+    color:white;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+/* HERO */
+.hero{
+    height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+    color:white;
+    padding:24px;
+}
+
+.hero h1{
+    font-size:clamp(2.2rem, 5vw, 4.4rem);
+    line-height:1;
+    max-width:12ch;
+}
+
+.hero p{
+    margin-top:14px;
+    max-width:620px;
+    font-size:1.05rem;
+    line-height:1.7;
+    color:rgba(255,255,255,0.88);
+}
+
+.hero button{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#1b8f3a;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+.title{
+    text-align:center;
+    margin:40px 0 20px;
+    color:#1b8f3a;
+}
+
+.section-subtitle{
+    text-align:center;
+    color:#5d7265;
+    max-width:720px;
+    margin:0 auto 14px;
+    padding:0 18px;
+    line-height:1.6;
+}
+
+.section-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:8px 14px;
+    border-radius:999px;
+    background:#f0fff3;
+    color:#1b8f3a;
+    font-weight:bold;
+    margin:0 auto 12px;
+}
+
+.section-wrap{
+    padding:0 20px;
+}
+
+/* GRID */
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+    padding:20px;
+    max-width:1180px;
+    margin:0 auto;
+}
+
+/* CARD */
+.card{
+    background:linear-gradient(180deg, #ffffff 0%, #f8fff9 100%);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 14px 34px rgba(20,60,28,0.12);
+    border:1px solid rgba(27,143,58,0.08);
+    cursor:pointer;
+    transition:transform 0.28s ease, box-shadow 0.28s ease;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 44px rgba(20,60,28,0.16);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:18px;
+}
+
+.card-topline{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:10px;
+}
+
+.card-topline h3,
+.booking-card h3{
+    margin:0;
+    font-size:1.25rem;
+    color:#16311f;
+}
+
+.meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0 14px;
+}
+
+.meta-chip{
+    padding:7px 10px;
+    border-radius:999px;
+    background:#eefaf1;
+    color:#1b8f3a;
+    font-size:0.85rem;
+    font-weight:700;
+}
+
+.card-desc{
+    color:#5d7265;
+    line-height:1.6;
+    font-size:0.95rem;
+    min-height:48px;
+}
+
+.dish-footer,
+.booking-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-top:16px;
+}
+
+.price-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:#1b8f3a;
+    color:white;
+    font-weight:800;
+}
+
+.mini-btn{
+    width:auto;
+    padding:10px 16px;
+    border-radius:999px;
+}
+
+.booking-card{
+    padding:22px;
+    min-height:100%;
+}
+
+.booking-card .booking-icon{
+    width:54px;
+    height:54px;
+    border-radius:16px;
+    background:#f0fff3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.35rem;
+    margin-bottom:16px;
+}
+
+.booking-card .booking-copy{
+    color:#5d7265;
+    line-height:1.65;
+    margin-top:10px;
+}
+
+.booking-benefits{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+}
+
+.booking-benefits span{
+    padding:7px 10px;
+    border-radius:999px;
+    background:#f4f8f5;
+    color:#5d7265;
+    font-size:0.84rem;
+    font-weight:700;
+}
+
+.booking-card:hover .booking-icon{
+    background:#1b8f3a;
+    color:white;
+}
+
+/* BUTTON */
+button{
+    padding:10px;
+    background:#1b8f3a;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* POPUP */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:white;
+    padding:24px;
+    width:min(420px, calc(100% - 28px));
+    border-radius:18px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+}
+
+.popup-content input{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+/* VENUE BUTTON */
+#venueList button{
+    width:100%;
+    margin:5px 0;
+}
+
+@media (max-width: 720px){
+    .hero{
+        height:auto;
+        min-height:68vh;
+        padding:56px 18px;
+    }
+
+    .menu{
+        grid-template-columns:1fr;
+        padding:16px 14px 28px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <h2 onclick="goHome()">🍽️ BHOJKARO</h2>
+
+    <div class="nav-links">
+        <a href="#" onclick="goHome()">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="profile.html">Profile</a>
+    </div>
+
+    <div class="cart" onclick="goToCart()">
+        🛒
+        <span id="cartCount">0</span>
+    </div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Welcome to Bhojkaro</h1>
+    <p>Fresh Food | Events | Booking</p>
+
+    <button onclick="openMenu()">Explore Menu</button>
+</div>
+
+<!-- FOOD -->
+<div class="section-wrap">
+<div class="section-badge">Chef-picked favorites</div>
+<h2 class="title">Popular Dishes</h2>
+<p class="section-subtitle">Quick picks from the kitchen with clear prices, prep times, and one-tap add buttons so customers can decide faster.</p>
+</div>
+
+<div class="menu">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Chicken biryani">
+        <div class="card-content">
+            <div class="card-topline">
+                <h3>Non-veg Combo</h3>
+                <span class="price-pill">₹220</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-chip">⭐ 4.8</span>
+                <span class="meta-chip">⏱ 25 min</span>
+                <span class="meta-chip">🔥 Bestseller</span>
+            </div>
+            <p class="card-desc">Aromatic rice, tender spices, and rich flavor served in a restaurant-style portion.</p>
+            <div class="dish-footer">
+                <button class="mini-btn" onclick="addToCart('Non-veg Combo')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Pizza">
+        <div class="card-content">
+            <div class="card-topline">
+                <h3>Panner salad</h3>
+                <span class="price-pill">₹180</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-chip">⭐ 4.6</span>
+                <span class="meta-chip">⏱ 20 min</span>
+                <span class="meta-chip">Cheesy</span>
+            </div>
+            <p class="card-desc">Crisp crust, molten cheese, and fresh toppings that make it an easy crowd favorite.</p>
+            <div class="dish-footer">
+                <button class="mini-btn" onclick="addToCart('Panner salad')">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOOKING -->
+<div class="section-wrap">
+<div class="section-badge">Fast planning options</div>
+<h2 class="title">Booking Services</h2>
+<p class="section-subtitle">Simple booking paths for everyday meals, group events, and celebrations with less friction and clearer intent.</p>
+</div>
+
+<div class="menu">
+
+    <div class="card booking-card" onclick="openBooking('Table Booking')">
+        <div class="booking-icon">🪑</div>
+        <h3>Table Booking</h3>
+        <p class="booking-copy">Reserve a table for lunch, dinner, or casual meetups without calling ahead.</p>
+        <div class="booking-benefits">
+            <span>Instant slot</span>
+            <span>Easy confirmation</span>
+        </div>
+    </div>
+
+    <div class="card booking-card" onclick="openNearbyBirthday()">
+        <div class="booking-icon">🎉</div>
+        <h3>Birthday Booking</h3>
+        <p class="booking-copy">Pick a nearby venue, lock in the celebration, and keep the party details organized.
+        </p>
+        <div class="booking-benefits">
+            <span>Nearby venues</span>
+            <span>Party ready</span>
+        </div>
+    </div>
+
+    <div class="card booking-card" onclick="openBooking('Corporate Booking')">
+        <div class="booking-icon">💼</div>
+        <h3>Corporate Booking</h3>
+        <p class="booking-copy">Designed for team lunches, client meets, and large-group dining with clean scheduling.
+        </p>
+        <div class="booking-benefits">
+            <span>Team dining</span>
+            <span>Priority handling</span>
+        </div>
+    </div>
+
+    <div class="card booking-card" onclick="openBooking('Stealth Booking')">
+        <div class="booking-icon">🕶️</div>
+        <h3>Stealth Booking</h3>
+        <p class="booking-copy">A quick private booking path for surprise plans and low-profile reservations.
+        </p>
+        <div class="booking-benefits">
+            <span>Private</span>
+            <span>Fast setup</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- POPUPS -->
+<div class="popup" id="bookingPopup">
+    <div class="popup-content">
+
+        <h3 id="bookingTitle"></h3>
+
+        <input type="text" placeholder="Name">
+        <input type="date">
+        <input type="number" placeholder="Guests">
+
+        <button onclick="confirmBooking()">Confirm</button>
+        <button onclick="closeBooking()">Close</button>
+
+    </div>
+</div>
+
+<div class="popup" id="nearbyPopup">
+    <div class="popup-content">
+
+        <h3>Select Venue 🎉</h3>
+
+        <div id="venueList"></div>
+
+        <button onclick="closeNearby()">Close</button>
+
+    </div>
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let selectedVenue = "";
+
+/* NAV */
+function goHome(){
+    window.location.href = "index.html";
+}
+
+function goToCart(){
+    window.location.href = "cart.html";
+}
+
+function openMenu(){
+    window.location.href = "menu.html";
+}
+
+/* CART */
+function addToCart(item){
+    cart.push(item);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    document.getElementById("cartCount").innerText = cart.length;
+}
+
+document.getElementById("cartCount").innerText = cart.length;
+
+/* BOOKING */
+function openBooking(type){
+    document.getElementById("bookingTitle").innerText = type;
+    document.getElementById("bookingPopup").style.display = "flex";
+}
+
+function closeBooking(){
+    document.getElementById("bookingPopup").style.display = "none";
+}
+
+/* NEARBY BIRTHDAY */
+let venues = [
+    "Bhojkaro Grand Hall",
+    "Green Garden Restaurant",
+    "Royal Banquet Hall",
+    "Sunshine Party Zone"
+];
+
+function openNearbyBirthday(){
+
+    document.getElementById("nearbyPopup").style.display = "flex";
+
+    let list = document.getElementById("venueList");
+    list.innerHTML = "";
+
+    venues.forEach(v => {
+        let btn = document.createElement("button");
+        btn.innerText = v;
+        btn.onclick = () => selectVenue(v);
+        list.appendChild(btn);
+    });
+}
+
+function selectVenue(v){
+    selectedVenue = v;
+    closeNearby();
+    openBooking("Birthday Booking 🎉 - " + v);
+}
+
+function closeNearby(){
+    document.getElementById("nearbyPopup").style.display = "none";
+}
+
+function confirmBooking(){
+    alert("🎉 Booking confirmed at " + selectedVenue);
+    closeBooking();
+}
+
+</script>
+
+</body>
+</html>

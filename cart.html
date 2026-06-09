@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro Cart</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5fff7;
+}
+
+.header{
+    background:#1b8f3a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    margin:auto;
+    margin-top:20px;
+}
+
+.cart-item{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cart-item h3{
+    color:#1b8f3a;
+}
+
+button{
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.remove-btn{
+    background:red;
+    color:white;
+}
+
+.checkout-btn{
+    width:100%;
+    background:#1b8f3a;
+    color:white;
+    padding:15px;
+    font-size:18px;
+}
+
+.home-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    background:#1b8f3a;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+}
+
+.total-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🛒 My Cart</h1>
+</div>
+
+<div class="container">
+
+<div id="cartContainer">
+
+</div>
+
+<div class="total-box">
+
+<h2 id="totalAmount">
+Total : ₹0
+</h2>
+
+<button
+class="checkout-btn"
+onclick="goCheckout()">
+
+Proceed To Checkout
+
+</button>
+
+</div>
+
+</div>
+
+<a href="home.html"
+class="home-btn">
+
+🏠
+
+</a>
+
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadCart(){
+
+let container =
+document.getElementById("cartContainer");
+
+let total = 0;
+
+container.innerHTML = "";
+
+if(cart.length===0){
+
+container.innerHTML = `
+<div class="cart-item">
+
+<h2>Your cart is empty 🛒</h2>
+
+</div>
+`;
+
+document.getElementById("totalAmount")
+.innerHTML = "Total : ₹0";
+
+return;
+
+}
+
+cart.forEach((item,index)=>{
+
+total += Number(item.price);
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<h3>${item.food}</h3>
+
+<p>
+🏪 Restaurant :
+${item.restaurant}
+</p>
+
+<p>
+💰 Price :
+₹${item.price}
+</p>
+
+<button
+class="remove-btn"
+onclick="removeItem(${index})">
+
+Remove ❌
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("totalAmount")
+.innerHTML =
+"Total : ₹" + total;
+
+}
+
+/* REMOVE ITEM */
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+loadCart();
+
+}
+
+/* CHECKOUT PAGE */
+function goCheckout(){
+
+window.location.href =
+"checkout.html";
+
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>

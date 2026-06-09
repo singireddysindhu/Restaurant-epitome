@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro Admin Panel</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5fff7;
+}
+
+.header{
+    background:#1b8f3a;
+    color:white;
+    padding:20px;
+    text-align:center;
+    position:relative;
+}
+
+.logout-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    margin:auto;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:#f8fff9;
+    border:1px solid #dbeadf;
+    border-radius:14px;
+    padding:16px;
+}
+
+.summary-card .label{
+    display:block;
+    color:#5d7265;
+    font-size:0.9rem;
+    margin-bottom:8px;
+}
+
+.summary-card .value{
+    display:block;
+    color:#16311f;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.detail-list{
+    display:grid;
+    gap:10px;
+    margin-top:15px;
+}
+
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:12px 14px;
+    border:1px solid #e4ece6;
+    border-radius:10px;
+    background:#fcfffd;
+}
+
+.detail-row span:first-child{
+    color:#5d7265;
+    font-weight:600;
+}
+
+.detail-row span:last-child{
+    color:#16311f;
+    font-weight:700;
+    text-align:right;
+}
+
+.food-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
+}
+
+.food-meta{
+    color:#5d7265;
+    font-size:0.92rem;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.restaurant-manager{
+    display:grid;
+    gap:12px;
+    margin-top:16px;
+}
+
+.restaurant-list{
+    display:grid;
+    gap:10px;
+    margin-top:12px;
+}
+
+.restaurant-chip{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    padding:12px 14px;
+    border:1px solid #dbeadf;
+    border-radius:12px;
+    background:#fcfffd;
+}
+
+.restaurant-chip.active{
+    border-color:#1b8f3a;
+    background:#f0fff3;
+}
+
+.restaurant-chip strong{
+    display:block;
+    color:#16311f;
+}
+
+.restaurant-chip small{
+    color:#5d7265;
+}
+
+.restaurant-chip-actions{
+    display:flex;
+    gap:8px;
+    flex-shrink:0;
+}
+
+.restaurant-chip-actions button{
+    width:auto;
+    padding:8px 10px;
+    border-radius:8px;
+    font-size:0.85rem;
+}
+
+.secondary-btn{
+    background:#5d7265;
+}
+
+.secondary-btn:hover{
+    background:#4a5d51;
+}
+
+.restaurant-empty{
+    color:#5d7265;
+    font-size:0.94rem;
+}
+
+.inline-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.inline-row button{
+    width:auto;
+    white-space:nowrap;
+}
+
+.inline-row input{
+    margin-bottom:0;
+}
+
+.food-item-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:12px;
+}
+
+.food-item-name{
+    font-size:1.05rem;
+    font-weight:700;
+    color:#16311f;
+}
+
+.food-item-type{
+    display:inline-block;
+    margin-top:6px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:#f0fff3;
+    color:#1b8f3a;
+    font-size:0.82rem;
+    font-weight:700;
+}
+
+.food-item-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+    gap:12px;
+    margin-top:12px;
+}
+
+.food-item-meta{
+    padding:10px 12px;
+    border:1px solid #e4ece6;
+    border-radius:10px;
+    background:#fcfffd;
+}
+
+.food-item-meta span{
+    display:block;
+}
+
+.food-item-meta .meta-label{
+    color:#5d7265;
+    font-size:0.85rem;
+    margin-bottom:4px;
+}
+
+.food-item-meta .meta-value{
+    color:#16311f;
+    font-weight:700;
+    word-break:break-word;
+}
+
+.empty-state{
+    padding:18px;
+    border:1px dashed #c9d9cf;
+    border-radius:12px;
+    color:#5d7265;
+    background:#fbfffc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#1b8f3a;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#146c2d;
+}
+
+.food-item{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.food-item img{
+    border-radius:10px;
+    object-fit:cover;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>Bhojkaro Admin Panel 🍽️</h1>
+
+<button class="logout-btn"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<div class="container">
+
+<!-- RESTAURANT SECTION -->
+<div class="card">
+
+<h2>Restaurant Information</h2>
+
+<div class="summary-grid">
+
+<div class="summary-card">
+<span class="label">Current restaurant</span>
+<span class="value" id="restaurantSummary">Bhojkaro Express</span>
+</div>
+
+<div class="summary-card">
+<span class="label">Saved food items</span>
+<span class="value" id="foodCount">0</span>
+</div>
+
+<div class="summary-card">
+<span class="label">Veg items</span>
+<span class="value" id="vegCount">0</span>
+</div>
+
+<div class="summary-card">
+<span class="label">Non-veg items</span>
+<span class="value" id="nonVegCount">0</span>
+</div>
+
+</div>
+
+<p>
+Use this section to keep the active restaurant name in sync with the foods shown to customers.
+</p>
+
+<div class="restaurant-manager">
+
+<div class="inline-row">
+<input
+type="text"
+id="newRestaurantName"
+placeholder="Add a restaurant name">
+
+<button type="button" onclick="addRestaurant()">
+Add Name
+</button>
+</div>
+
+<select id="restaurantName" onchange="setActiveRestaurant()">
+<option value="">Choose active restaurant</option>
+</select>
+
+</div>
+
+<button onclick="saveRestaurant()">
+Save Active Restaurant
+</button>
+
+<br><br>
+
+<p id="resNameDisplay"></p>
+
+<hr>
+
+<h3>Current Restaurant</h3>
+
+<p>
+<span id="currentRestaurant">
+No Restaurant Added
+</span>
+</p>
+
+<div class="restaurant-list" id="restaurantList"></div>
+
+<div class="detail-list">
+
+<div class="detail-row">
+<span>Saved restaurant name</span>
+<span id="savedRestaurantDetail">Bhojkaro Express</span>
+</div>
+
+<div class="detail-row">
+<span>Total menu items</span>
+<span id="totalMenuItems">0</span>
+</div>
+
+<div class="detail-row">
+<span>Menu breakdown</span>
+<span id="menuBreakdown">0 veg / 0 non-veg</span>
+</div>
+
+<div class="detail-row">
+<span>Status</span>
+<span>Active for admin dashboard</span>
+</div>
+
+<div class="detail-row">
+<span>Menu link</span>
+<span>Used by food items and order pages</span>
+</div>
+
+</div>
+
+<button
+style="background:red;"
+onclick="deleteRestaurant()">
+
+Delete Restaurant ❌
+
+</button>
+
+</div>
+
+
+<!-- ADD FOOD SECTION -->
+<div class="card">
+
+<h2>Add Food Item</h2>
+
+<input
+type="text"
+id="foodName"
+placeholder="Food Name">
+
+<input
+type="number"
+id="foodPrice"
+placeholder="Food Price">
+
+<input
+type="text"
+id="foodImg"
+placeholder="Image URL">
+
+<select id="foodType">
+
+<option value="veg">
+Veg
+</option>
+
+<option value="nonveg">
+Non-Veg
+</option>
+
+</select>
+
+<button onclick="addFood()">
+Add Food Item
+</button>
+
+</div>
+
+<!-- FOOD LIST -->
+<div class="card">
+
+<div class="food-header">
+<div>
+<h2>Existing Food Items</h2>
+<div class="food-meta">Saved foods, prices, image URLs, type, and restaurant name</div>
+</div>
+<div class="food-meta" id="foodSummaryText"></div>
+</div>
+
+<p>
+All saved foods, prices, images and restaurant details
+will appear below.
+</p>
+
+<div id="foodList">
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+let foodDB = JSON.parse(localStorage.getItem("foodDB")) || [];
+let restaurantDB = JSON.parse(localStorage.getItem("restaurantDB")) || [];
+
+if(restaurantDB.length === 0){
+    restaurantDB = ["Bhojkaro Express"];
+    localStorage.setItem("restaurantDB", JSON.stringify(restaurantDB));
+}
+
+if(!localStorage.getItem("restaurantName")){
+    localStorage.setItem("restaurantName", restaurantDB[0]);
+}
+
+function persistRestaurants(){
+    localStorage.setItem("restaurantDB", JSON.stringify(restaurantDB));
+}
+
+function syncRestaurantSelect(){
+
+    let select = document.getElementById("restaurantName");
+    let active = localStorage.getItem("restaurantName") || restaurantDB[0] || "";
+
+    select.innerHTML = '<option value="">Choose active restaurant</option>';
+
+    restaurantDB.forEach(name => {
+        select.innerHTML += '<option value="' + name + '">' + name + '</option>';
+    });
+
+    select.value = active;
+
+}
+
+function renderRestaurantList(){
+
+    let list = document.getElementById("restaurantList");
+    let active = localStorage.getItem("restaurantName") || restaurantDB[0] || "";
+
+    list.innerHTML = "";
+
+    if(restaurantDB.length === 0){
+        list.innerHTML = '<div class="restaurant-empty">No restaurant names saved yet.</div>';
+        return;
+    }
+
+    restaurantDB.forEach(name => {
+        list.innerHTML += `
+            <div class="restaurant-chip ${name === active ? "active" : ""}">
+                <div>
+                    <strong>${name}</strong>
+                    <small>${name === active ? "Currently active" : "Saved restaurant name"}</small>
+                </div>
+                <div class="restaurant-chip-actions">
+                    <button type="button" class="secondary-btn" onclick='activateRestaurant(${JSON.stringify(name)})'>Use</button>
+                    <button type="button" style="background:#b42318;" onclick="removeRestaurant(${JSON.stringify(name)})">Delete</button>
+                </div>
+            </div>
+        `;
+    });
+
+}
+
+function addRestaurant(){
+
+    let restaurant = document.getElementById("newRestaurantName").value.trim();
+
+    if(restaurant === ""){
+        alert("Enter a restaurant name");
+        return;
+    }
+
+    let exists = restaurantDB.some(name => name.toLowerCase() === restaurant.toLowerCase());
+
+    if(exists){
+        alert("Restaurant name already exists");
+        return;
+    }
+
+    restaurantDB.push(restaurant);
+    persistRestaurants();
+    document.getElementById("newRestaurantName").value = "";
+
+    if(!localStorage.getItem("restaurantName")){
+        localStorage.setItem("restaurantName", restaurant);
+    }
+
+    syncRestaurantSelect();
+    renderRestaurantList();
+    renderSummary();
+
+    alert("Restaurant name added successfully ✅");
+
+}
+
+function setActiveRestaurant(){
+
+    let restaurant = document.getElementById("restaurantName").value;
+
+    if(restaurant === ""){
+        return;
+    }
+
+    localStorage.setItem("restaurantName", restaurant);
+    document.getElementById("currentRestaurant").innerHTML = restaurant;
+    document.getElementById("resNameDisplay").innerHTML = "Active restaurant updated ✅";
+
+    renderRestaurantList();
+    renderSummary();
+
+}
+
+function activateRestaurant(name){
+
+    localStorage.setItem("restaurantName", name);
+    document.getElementById("restaurantName").value = name;
+    document.getElementById("currentRestaurant").innerHTML = name;
+    document.getElementById("resNameDisplay").innerHTML = "Active restaurant updated ✅";
+
+    renderRestaurantList();
+    renderSummary();
+
+}
+
+function removeRestaurant(name){
+
+    if(!confirm("Delete this restaurant name?")){
+        return;
+    }
+
+    restaurantDB = restaurantDB.filter(item => item !== name);
+    persistRestaurants();
+
+    let activeRestaurant = localStorage.getItem("restaurantName");
+
+    if(activeRestaurant === name){
+        let nextRestaurant = restaurantDB[0] || "";
+
+        if(nextRestaurant){
+            localStorage.setItem("restaurantName", nextRestaurant);
+        } else {
+            localStorage.removeItem("restaurantName");
+        }
+    }
+
+    syncRestaurantSelect();
+    renderRestaurantList();
+    renderSummary();
+
+    alert("Restaurant deleted successfully!");
+
+}
+
+function saveRestaurant(){
+
+    let restaurant =
+    document.getElementById("restaurantName").value;
+
+    if(restaurant===""){
+        alert("Choose restaurant name");
+        return;
+    }
+
+    localStorage.setItem(
+        "restaurantName",
+        restaurant
+    );
+
+    document.getElementById("resNameDisplay").innerHTML =
+    "Restaurant saved successfully ✅";
+
+    document.getElementById("currentRestaurant").innerHTML =
+    restaurant;
+
+    renderRestaurantList();
+    renderSummary();
+
+}
+
+function renderSummary(){
+
+    let restaurant = localStorage.getItem("restaurantName") || "Bhojkaro Express";
+    let restaurantCount = restaurantDB.length;
+    let foodCount = foodDB.length;
+    let vegCount = foodDB.filter(food => food.type === "veg").length;
+    let nonVegCount = foodDB.filter(food => food.type === "nonveg").length;
+
+    document.getElementById("restaurantSummary").innerHTML = restaurant;
+    document.getElementById("savedRestaurantDetail").innerHTML = restaurant;
+    document.getElementById("resNameDisplay").innerHTML = restaurantCount + " restaurant name" + (restaurantCount === 1 ? "" : "s") + " saved";
+    document.getElementById("foodCount").innerHTML = foodCount;
+    document.getElementById("vegCount").innerHTML = vegCount;
+    document.getElementById("nonVegCount").innerHTML = nonVegCount;
+    document.getElementById("totalMenuItems").innerHTML = foodCount;
+    document.getElementById("menuBreakdown").innerHTML = vegCount + " veg / " + nonVegCount + " non-veg";
+    document.getElementById("foodSummaryText").innerHTML =
+    foodCount === 0
+    ? "No food items saved yet"
+    : foodCount + " items available for the active restaurant";
+
+    syncRestaurantSelect();
+    renderRestaurantList();
+
+}
+
+/* ADD FOOD */
+function addFood(){
+
+    let name =
+    document.getElementById("foodName").value;
+
+    let price =
+    document.getElementById("foodPrice").value;
+
+    let image =
+    document.getElementById("foodImg").value;
+
+    let type =
+    document.getElementById("foodType").value;
+
+    if(name==="" || price==="" || image===""){
+        alert("Fill all fields!");
+        return;
+    }
+
+    let newFood = {
+
+        name:name,
+        price:price,
+        img:image,
+        type:type
+
+    };
+
+    foodDB.push(newFood);
+
+    localStorage.setItem(
+        "foodDB",
+        JSON.stringify(foodDB)
+    );
+
+    loadFood();
+    renderSummary();
+
+    document.getElementById("foodName").value = "";
+    document.getElementById("foodPrice").value = "";
+    document.getElementById("foodImg").value = "";
+
+    alert("Food item added successfully!");
+
+}
+
+/* SHOW EXISTING FOOD DETAILS */
+function loadFood(){
+
+    let list =
+    document.getElementById("foodList");
+
+    list.innerHTML = "";
+
+    if(foodDB.length === 0){
+        list.innerHTML = `
+        <div class="empty-state">
+            No food items have been saved yet. Add the first item to build the active menu.
+        </div>
+        `;
+        return;
+    }
+
+    foodDB.forEach((food,index)=>{
+
+        list.innerHTML += `
+
+        <div class="food-item">
+
+        <div class="food-item-head">
+        <div>
+        <div class="food-item-name">${food.name}</div>
+        <div class="food-item-type">${food.type === "veg" ? "Veg" : "Non-Veg"}</div>
+        </div>
+
+        <img src="${food.img}"
+        width="120"
+        height="100"
+        alt="${food.name}">
+        </div>
+
+        <div class="food-item-grid">
+
+        <div class="food-item-meta">
+        <span class="meta-label">Price</span>
+        <span class="meta-value">₹${food.price}</span>
+        </div>
+
+        <div class="food-item-meta">
+        <span class="meta-label">Restaurant</span>
+        <span class="meta-value">${localStorage.getItem("restaurantName") || "No Restaurant"}</span>
+        </div>
+
+        <div class="food-item-meta">
+        <span class="meta-label">Image URL</span>
+        <span class="meta-value">${food.img}</span>
+        </div>
+
+        <div class="food-item-meta">
+        <span class="meta-label">Item type</span>
+        <span class="meta-value">${food.type}</span>
+        </div>
+
+        </div>
+
+        <br>
+
+        <button
+        style="background:red;"
+        onclick="deleteFood(${index})">
+
+        Delete Food ❌
+
+        </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+/* DELETE FOOD */
+function deleteFood(index){
+
+    if(confirm("Delete this food item?")){
+
+        foodDB.splice(index,1);
+
+        localStorage.setItem(
+            "foodDB",
+            JSON.stringify(foodDB)
+        );
+
+        loadFood();
+        renderSummary();
+
+        alert("Food item deleted!");
+
+    }
+
+}
+
+/* LOGOUT */
+function logout(){
+
+    localStorage.removeItem("adminLoggedIn");
+
+    window.location.href =
+    "admin_login.html";
+
+}
+
+loadFood();
+syncRestaurantSelect();
+renderRestaurantList();
+renderSummary();
+
+</script>
+
+</body>
+</html>

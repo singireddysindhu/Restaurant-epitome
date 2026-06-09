@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro - Checkout</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    margin:0;
+    background:#f5fff7;
+}
+
+/* HEADER */
+.header{
+    background:#1b8f3a;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+}
+
+/* HOME BUTTON */
+.home-btn{
+    position:fixed;
+    top:15px;
+    left:15px;
+    background:white;
+    color:#1b8f3a;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+.home-btn:hover{
+    background:#1b8f3a;
+    color:white;
+}
+
+/* CONTAINER */
+.container{
+    max-width:800px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ITEMS */
+.item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+/* TOTAL */
+.total{
+    text-align:right;
+    font-size:20px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+/* FORM */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    background:#1b8f3a;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#146c2d;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    color:gray;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HOME BUTTON -->
+<button class="home-btn" onclick="goHome()">🏠 Home</button>
+
+<div class="header">
+💳 Bhojkaro Checkout
+</div>
+
+<div class="container">
+
+<h3>Your Order</h3>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total: ₹<span id="total">0</span>
+</div>
+
+<hr>
+
+<h3>Delivery Details</h3>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<textarea id="address" placeholder="Delivery Address"></textarea>
+
+<button onclick="placeOrder()">
+Place Order 🍽️
+</button>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* HOME FUNCTION */
+function goHome(){
+    window.location.href = "home.html";
+}
+
+/* LOAD CART */
+function loadCart(){
+
+let container = document.getElementById("cartItems");
+container.innerHTML = "";
+
+let total = 0;
+
+if(cart.length === 0){
+container.innerHTML = "<div class='empty'>Cart is empty 🛒</div>";
+document.getElementById("total").innerText = 0;
+return;
+}
+
+cart.forEach(item => {
+
+total += Number(item.price);
+
+container.innerHTML += `
+<div class="item">
+<span>${item.food}</span>
+<span>₹${item.price}</span>
+</div>
+`;
+
+});
+
+document.getElementById("total").innerText = total;
+
+}
+
+/* PLACE ORDER */
+function placeOrder(){
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let address = document.getElementById("address").value;
+
+if(cart.length === 0){
+alert("Cart is empty!");
+return;
+}
+
+if(name === "" || phone === "" || address === ""){
+alert("Please fill all details!");
+return;
+}
+
+let orderId = "BK" + Math.floor(100000 + Math.random()*900000);
+
+/* SAVE ORDER DATA */
+localStorage.setItem("orderId", orderId);
+localStorage.setItem("orderStatus", "Preparing");
+localStorage.setItem("customerName", name);
+localStorage.setItem("customerPhone", phone);
+localStorage.setItem("customerAddress", address);
+
+/* SAVE RESTAURANT */
+if(cart.length > 0){
+localStorage.setItem("selectedRestaurant", cart[0].restaurant || "Bhojkaro Express");
+}
+
+/* CLEAR CART */
+localStorage.removeItem("cart");
+
+/* REDIRECT */
+alert("🎉 Order placed!\nOrder ID: " + orderId);
+
+window.location.href = "order-success.html";  <!-- FIXED TYPO -->
+
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>

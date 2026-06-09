@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro - Order Success</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5fff7;
+}
+
+.header{
+    background:#1b8f3a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+h1,h2{
+    color:#1b8f3a;
+}
+
+.info{
+    margin-top:15px;
+    line-height:1.9;
+    font-size:17px;
+}
+
+.status{
+    background:#e8ffe8;
+    padding:15px;
+    border-radius:10px;
+    color:#146c2d;
+    font-weight:bold;
+    text-align:center;
+}
+
+.btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#1b8f3a;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.btn:hover{
+    background:#146c2d;
+}
+
+.home-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#1b8f3a;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    color:white;
+    text-decoration:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🎉 Order Placed Successfully</h1>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Order Details</h2>
+
+        <div class="info">
+
+            <b>Order ID:</b>
+            <span id="orderId"></span>
+            <br>
+
+            <b>Status:</b>
+            <span id="status"></span>
+            <br>
+
+            <b>Restaurant:</b>
+            <span id="restaurant">Bhojkaro Express</span>
+            <br>
+
+            <b>Distance:</b>
+            <span id="distance">2.3 km</span>
+            <br>
+
+            <b>Estimated Delivery:</b>
+            <span id="deliveryTime">25 Minutes</span>
+            <br>
+
+            <b>Delivery Address:</b>
+            <span id="address"></span>
+
+        </div>
+
+    </div>
+
+    <div class="card status">
+        🍳 Your food is being prepared
+    </div>
+
+    <a href="menu.html" class="btn">
+        Order More Food 🍽️
+    </a>
+
+</div>
+
+<a href="index.html" class="home-btn">
+🏠
+</a>
+
+
+<script>
+
+function getValue(key, defaultValue){
+    let value = localStorage.getItem(key);
+
+    if(value === null || value === "undefined" || value === ""){
+        return defaultValue;
+    }
+
+    return value;
+}
+
+/* Order ID */
+document.getElementById("orderId").innerHTML =
+getValue("orderId","BK100001");
+
+/* Order Status */
+document.getElementById("status").innerHTML =
+getValue("orderStatus","Preparing");
+
+/* Restaurant */
+document.getElementById("restaurant").innerHTML =
+getValue("selectedRestaurant","Bhojkaro Express");
+
+/* Distance */
+document.getElementById("distance").innerHTML =
+getValue("selectedDistance","2.3 km");
+
+/* Delivery Time */
+document.getElementById("deliveryTime").innerHTML =
+getValue("selectedTime","25 mins");
+
+/* Address */
+document.getElementById("address").innerHTML =
+getValue("customerAddress","Address not available");
+
+</script>
+
+
+
+
+</body>
+</html>

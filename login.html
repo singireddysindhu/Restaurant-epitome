@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhojkaro - Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap');
+
+:root{
+    --green:#1b8f3a;
+    --green-dark:#146c2d;
+    --ink:#16311f;
+    --muted:#5d7265;
+    --surface:rgba(255,255,255,0.92);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Manrope',sans-serif;
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    background:
+        radial-gradient(circle at top left, rgba(27,143,58,0.22), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255,179,71,0.16), transparent 24%),
+        linear-gradient(135deg, #f3fff6 0%, #eefaf1 52%, #fffaf1 100%);
+    display:grid;
+    place-items:center;
+    padding:24px;
+}
+
+.container{
+    width:min(980px,100%);
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 24px 70px rgba(20,60,28,0.18);
+    background:var(--surface);
+    backdrop-filter:blur(14px);
+}
+
+.hero{
+    padding:42px;
+    background:linear-gradient(160deg, #1b8f3a 0%, #0f6d2b 55%, #0b4d1e 100%);
+    color:white;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:520px;
+}
+
+.hero::before,
+.hero::after{
+    content:'';
+    position:absolute;
+    border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    filter:blur(2px);
+}
+
+.hero::before{
+    width:160px;
+    height:160px;
+    right:-40px;
+    top:-30px;
+}
+
+.hero::after{
+    width:220px;
+    height:220px;
+    left:-70px;
+    bottom:-90px;
+}
+
+.hero-content,
+.form-panel{
+    position:relative;
+    z-index:1;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.14);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    width:max-content;
+}
+
+.hero h1{
+    margin:22px 0 14px;
+    font-size:clamp(2.2rem, 4vw, 4rem);
+    line-height:0.98;
+    letter-spacing:-0.04em;
+}
+
+.hero p{
+    margin:0;
+    max-width:440px;
+    color:rgba(255,255,255,0.84);
+    font-size:1rem;
+    line-height:1.7;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:14px;
+    margin-top:32px;
+}
+
+.stat{
+    padding:16px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.stat strong{
+    display:block;
+    font-size:1.1rem;
+    margin-bottom:4px;
+}
+
+.stat span{
+    font-size:0.9rem;
+    color:rgba(255,255,255,0.8);
+}
+
+.form-panel{
+    padding:42px;
+    background:rgba(255,255,255,0.9);
+}
+
+.form-card{
+    max-width:420px;
+    margin:0 auto;
+}
+
+h2{
+    margin:0;
+    font-size:2rem;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+}
+
+.subtitle{
+    margin:10px 0 28px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+form{
+    display:grid;
+    gap:16px;
+}
+
+.field-label{
+    display:block;
+    margin-bottom:8px;
+    font-size:0.95rem;
+    font-weight:700;
+    color:var(--ink);
+}
+
+.field-wrap{
+    position:relative;
+}
+
+input{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid #d9e6dd;
+    border-radius:14px;
+    background:#fbfefc;
+    font:inherit;
+    color:var(--ink);
+    outline:none;
+    transition:border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+input:focus{
+    border-color:rgba(27,143,58,0.55);
+    box-shadow:0 0 0 4px rgba(27,143,58,0.12);
+}
+
+.password-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.toggle-btn{
+    width:auto;
+    flex:0 0 auto;
+    padding:14px 16px;
+    border:1px solid #d9e6dd;
+    border-radius:14px;
+    background:#f7fbf8;
+    color:var(--ink);
+    cursor:pointer;
+    font-weight:700;
+}
+
+.meta-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    font-size:0.92rem;
+    color:var(--muted);
+}
+
+.meta-row label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.meta-row a{
+    color:var(--green);
+    text-decoration:none;
+    font-weight:700;
+}
+
+.meta-row a:hover{
+    text-decoration:underline;
+}
+
+button{
+    width:100%;
+    padding:14px 16px;
+    background:linear-gradient(135deg, var(--green), #24a045);
+    color:white;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:800;
+    letter-spacing:0.01em;
+    box-shadow:0 14px 24px rgba(27,143,58,0.2);
+    transition:transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+button:hover{
+    background:linear-gradient(135deg, var(--green-dark), #1e8338);
+    transform:translateY(-1px);
+    box-shadow:0 18px 30px rgba(27,143,58,0.24);
+}
+
+.secondary-link{
+    display:block;
+    margin-top:18px;
+    text-align:center;
+    color:var(--green);
+    text-decoration:none;
+    font-weight:700;
+}
+
+.secondary-link:hover{
+    text-decoration:underline;
+}
+
+.hint{
+    margin-top:18px;
+    color:var(--muted);
+    font-size:0.9rem;
+    line-height:1.6;
+}
+
+.error{
+    min-height:20px;
+    margin-top:4px;
+    color:#b42318;
+    font-size:0.92rem;
+    font-weight:600;
+}
+
+@media (max-width: 860px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .hero,
+    .form-panel{
+        padding:28px;
+    }
+
+    .hero{
+        min-height:auto;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width: 520px){
+    body{
+        padding:14px;
+    }
+
+    .hero,
+    .form-panel{
+        padding:22px;
+    }
+
+    .password-row{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .toggle-btn{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Bhojkaro Secure Access</div>
+        <h1>Login and reorder in seconds.</h1>
+        <p>
+            Keep your favorite meals, saved details, and order history ready whenever you need a fast checkout.
+        </p>
+        <div class="stats">
+            <div class="stat">
+                <strong>Fast</strong>
+                <span>One-tap return to ordering</span>
+            </div>
+            <div class="stat">
+                <strong>Safe</strong>
+                <span>Stored locally in your browser</span>
+            </div>
+            <div class="stat">
+                <strong>Simple</strong>
+                <span>Clean login with clear feedback</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="form-panel">
+    <div class="form-card">
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to continue ordering from Bhojkaro.</p>
+
+        <form onsubmit="login(event)">
+            <div>
+                <label class="field-label" for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+            </div>
+
+            <div>
+                <label class="field-label" for="password">Password</label>
+                <div class="password-row">
+                    <div class="field-wrap" style="flex:1;">
+                        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                    </div>
+                    <button type="button" class="toggle-btn" onclick="togglePassword()">Show</button>
+                </div>
+            </div>
+
+            <div class="meta-row">
+                <label>
+                    <input type="checkbox" id="rememberMe" style="width:auto; margin:0; accent-color:#1b8f3a;">
+                    Remember me
+                </label>
+                <a href="signup.html">Create account</a>
+            </div>
+
+            <div class="error" id="errorMsg"></div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a class="secondary-link" href="signup.html">New here? Create a Bhojkaro account</a>
+        <div class="hint">Tip: use the same username and password you created during signup.</div>
+    </div>
+</section>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+    let passwordField = document.getElementById("password");
+    let toggleButton = document.querySelector(".toggle-btn");
+
+    if(passwordField.type === "password"){
+        passwordField.type = "text";
+        toggleButton.textContent = "Hide";
+    } else {
+        passwordField.type = "password";
+        toggleButton.textContent = "Show";
+    }
+}
+
+function login(event){
+
+    event.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.textContent = "";
+
+    if(username === "" || password === ""){
+        errorMsg.textContent = "Please enter both username and password.";
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let validUser = users.find(u =>
+        u.username === username && u.password === password
+    );
+
+    if(validUser){
+        localStorage.setItem("currentUser", username);
+
+        alert("Login successful 🎉");
+        window.location.href = "home.html";
+    } else {
+        errorMsg.textContent = "Invalid username or password.";
+    }
+}
+
+</script>
+
+</body>
+</html>
